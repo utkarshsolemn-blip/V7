@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PUREGOLD | Pure Trust. Pure You. - Exquisite 18KT Gold Jewelry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #fff;
+        }
+
+        /* premium background with subtle gold accent */
+        .site-wrapper {
+            background: radial-gradient(circle at 20% 30%, #141412, #050505);
+            min-height: 100vh;
+        }
+
+        /* header / navigation */
+        .main-header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f5e7b2, #d4af37, #b8942e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #d4af37;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        /* hero section */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: #fff;
+        }
+
+        .hero h2 span {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .hero p {
+            color: #b0b0b0;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #d4af37;
+            margin: 1.5rem auto 0;
+        }
+
+        /* cards grid – same as other cards, text overlaps image */
+        .cards-section {
+            max-width: 1350px;
+            margin: 3rem auto;
+            padding: 0 2rem 3rem;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* individual card — TEXT OVERLAPS IMAGE (final fix applied) */
+        .product-card {
+            position: relative;
+            width: 290px;
+            background: #111;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 32px 48px -16px rgba(0, 0, 0, 0.8);
+        }
+
+        /* image fills entire card width */
+        .product-card img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 1 / 1.15;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.02);
+        }
+
+        /* ----- TEXT OVERLAY (BOTTOM) — exactly like your other cards ----- */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, 
+                        rgba(0, 0, 0, 0.95) 0%,
+                        rgba(0, 0, 0, 0.7) 45%,
+                        transparent 100%);
+            padding: 1.6rem 1rem 1rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(2px);
+            z-index: 2;
+        }
+
+        /* 18KT badge */
+        .karat {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #e9bc5f;
+            background: rgba(0, 0, 0, 0.5);
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* PUREGOLD title */
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 0.2rem 0;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* weight line */
+        .weight {
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.2);
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 50px;
+            margin: 0.6rem 0 0.4rem;
+            letter-spacing: 0.8px;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(212, 175, 55, 0.4);
+        }
+
+        /* feature description */
+        .feature {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #f5e2b0;
+            margin-top: 0.4rem;
+            word-break: keep-all;
+        }
+
+        /* top badge (PUREGOLD.PURETRUST.PUREYOU) overlapping image */
+        .trust-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            color: #e9bc5f;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0.5rem 0.4rem;
+            border-radius: 60px;
+            letter-spacing: 0.8px;
+            z-index: 5;
+            white-space: normal;
+            line-height: 1.3;
+            font-family: monospace;
+            border: 0.5px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* footer */
+        .main-footer {
+            background: #020202;
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 2rem;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            color: #d4af37;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #aaa;
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-col a:hover {
+            color: #d4af37;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        @media (max-width: 700px) {
+            .main-header {
+                padding: 1rem;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .cards-section {
+                padding: 0 1rem 2rem;
+            }
+            .product-card {
+                width: 260px;
+            }
+            .trust-badge {
+                font-size: 0.55rem;
+                top: 12px;
+                left: 12px;
+                right: 12px;
+            }
+            .product-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="site-wrapper">
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>PUREGOLD</h1>
+                <p>PURE TRUST. PURE YOU.</p>
+            </div>
+            <div class="nav-links">
+                <a href="#">COLLECTIONS</a>
+                <a href="#">CRAFTSMANSHIP</a>
+                <a href="#">ABOUT</a>
+                <a href="#">CONCIERGE</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>THE <span>18KT</span> LEGACY</h2>
+        <p>Where weight meets poetry — each piece engineered for bold presence and everyday elegance.</p>
+        <div class="divider"></div>
+    </section>
+
+    <section class="cards-section">
+        <div class="cards-grid">
+            
+            <!-- CARD 1 – LIGHTWEIGHT COMFORT | WT 16.000gm  (text overlaps image) -->
+            <div class="product-card">
+                <img src="https://placehold.co/700x800/2a2418/ffffff?text=GOLD+RING+COLLECTION" alt="18KT puregold lightweight comfort ring">
+                <div class="trust-badge">⚜️ PUREGOLD • PURETRUST • PUREYOU ⚜️</div>
+                <div class="card-overlay">
+                    <div class="karat">18KT</div>
+                    <div class="product-title">PUREGOLD</div>
+                    <div class="weight">Wt-16.000gm</div>
+                    <div class="feature">LIGHTWEIGHT COMFORT</div>
+                </div>
+            </div>
+
+            <!-- CARD 2 – INTRICATE CRAFTSMANSHIP | WT 18.800gm -->
+            <div class="product-card">
+                <img src="https://placehold.co/700x800/3d2e22/ffffff?text=INTRICATE+NECKLACE" alt="intricate craftsmanship puregold necklace">
+                <div class="trust-badge">⚜️ PUREGOLD • PURETRUST • PUREYOU ⚜️</div>
+                <div class="card-overlay">
+                    <div class="karat">18KT</div>
+                    <div class="product-title">PUREGOLD</div>
+                    <div class="weight">Wt-18.800gm</div>
+                    <div class="feature">INTRICATE CRAFTSMANSHIP</div>
+                </div>
+            </div>
+
+            <!-- CARD 3 – DAILYWEAR ELEGANCE | WT 15.300gm -->
+            <div class="product-card">
+                <img src="https://placehold.co/700x800/4f3a28/ffffff?text=DAILYWEAR+EARRINGS" alt="dailywear elegance gold earrings">
+                <div class="trust-badge">⚜️ PUREGOLD • PURETRUST • PUREYOU ⚜️</div>
+                <div class="card-overlay">
+                    <div class="karat">18KT</div>
+                    <div class="product-title">PUREGOLD</div>
+                    <div class="weight">Wt-15.300gm</div>
+                    <div class="feature">DAILYWEAR ELEGANCE</div>
+                </div>
+            </div>
+
+            <!-- CARD 4 – PRECISION ENGINEERED BOLD DESIGNS -->
+            <div class="product-card">
+                <img src="https://placehold.co/700x800/1f1b16/ffffff?text=BOLD+DESIGN+BRACELET" alt="precision engineered bold design bracelet">
+                <div class="trust-badge">⚜️ PUREGOLD • PURETRUST • PUREYOU ⚜️</div>
+                <div class="card-overlay">
+                    <div class="karat">18KT</div>
+                    <div class="product-title">PUREGOLD</div>
+                    <div class="weight">Signature Piece</div>
+                    <div class="feature">PRECISION ENGINEERED BOLD DESIGNS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>PUREGOLD</h4>
+                <p>18KT masterworks crafted for a lifetime.<br>Every gram tells a story of trust.</p>
+            </div>
+            <div class="footer-col">
+                <h4>DISCOVER</h4>
+                <p>Collections<br>Bespoke Commissions<br>Heritage</p>
+            </div>
+            <div class="footer-col">
+                <h4>SUPPORT</h4>
+                <p>Authenticity<br>Size Guide<br>Concierge</p>
+            </div>
+            <div class="footer-col">
+                <h4>FOLLOW</h4>
+                <p>Instagram<br>Xiaohongshu<br>WeChat</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 PUREGOLD — PURE TRUST. PURE YOU. All pieces hallmarked 18KT.
+        </div>
+    </footer>
+</div>
+</body>
+</html>
